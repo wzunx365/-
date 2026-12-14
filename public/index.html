@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101635">
+  <meta name="robots" content="noindex">
+  <title>접속 성공! · WZUNX</title>
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: 0; color: #f6fbff; background: #101635;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      text-align: center; min-height: 100vh; min-height: 100svh;
+      display: grid; place-items: center; padding: 32px 20px;
+      background-image: radial-gradient(ellipse at 50% 40%, #203b73, transparent 68%);
+    }
+    main { min-width: 0; width: min(100%, 34rem) }
+    svg { display: block; width: min(80%, 310px); margin: auto }
+    h1 { font-size: clamp(2.3rem, 9vw, 3.75rem); letter-spacing: -.055em; margin: 20px 0 14px }
+    p { margin: 0; font: 500 .94rem/1.6 ui-monospace, monospace; color: #bdcffc; overflow-wrap: anywhere }
+    button {
+      display: block; margin: 32px auto 0; font: inherit; font-weight: 700;
+      color: #101635; background: #83f3cc; cursor: pointer;
+      border: 0; border-radius: 99px; padding: 15px 25px; min-width: 155px;
+    }
+    button[hidden] { display: none }
+    button:focus-visible { outline: 3px solid white; outline-offset: 5px }
+    button:hover { background: #b0ffe1 }
+    button:active { transform: translateY(2px) }
+  </style>
+</head>
+<body>
+  <main>
+    <svg viewBox="0 0 100 57" aria-hidden="true" shape-rendering="crispEdges">
+      <g fill="#779dfd">
+        <path d="M6 29h1v1H6zM26 5h2v2h-2zM92 17h2v2h-2zM16 45h2v2h-2zM59 2h1v1h-1zM74 51h1v1h-1z"/>
+        <path d="M31 44h-7v-5h-4V28h5v-5h9v-6h5v-5h6V9h13v3h6v5h4v8h7v4h5v11h-5v4h-8v3H31z"/>
+      </g>
+      <path fill="#bedaff" d="M25 41v-4h-4v-9h4v-5h9v-6h5v-5h6V9h13v3h6v5h4v8h7v4h4v9h-5v4H31v-1z"/>
+      <path fill="#f9fdff" d="M25 36v-8h4v-5h5v-6h5v-5h6V9h13v4h5v6h2v8h8v4h3v5h-5v3H32v-3z"/>
+      <path fill="#142556" d="M40 24h3v6h-3zM55 24h3v6h-3zM45 31h2v2h5v-2h2v3h-2v1h-5v-1h-2z"/>
+      <path fill="#ff987d" d="M34 31h5v2h-5zM59 31h5v2h-5z"/>
+      <path fill="#ffde84" d="M14 9h2v5h4v2h-4v5h-2v-5h-4v-2h4zM78 4h2v3h3v2h-3v3h-2V9h-3V7h3z"/>
+      <path fill="#83f3cc" d="M89 36h2v4h4v2h-4v4h-2v-4h-4v-2h4zM35 54h29v1H35z"/>
+    </svg>
+    <h1>접속 성공!</h1>
+    <p id="address">WZUNX</p>
+    <button type="button" hidden aria-live="polite">주소 복사</button>
+  </main>
+  <script>
+    const address = document.getElementById('address');
+    const copyButton = document.querySelector('button');
+    if (location.host) address.textContent = location.host;
+    if (location.protocol === 'https:' && navigator.clipboard?.writeText) {
+      copyButton.hidden = false;
+      let timer;
+      copyButton.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(location.origin + '/');
+          copyButton.textContent = '복사 완료!';
+        } catch {
+          address.textContent = location.origin + '/';
+          copyButton.textContent = '위 주소를 길게 눌러 복사해 줘';
+        }
+        clearTimeout(timer);
+        timer = setTimeout(() => { copyButton.textContent = '주소 복사'; }, 3000);
+      });
+    }
+  </script>
+</body>
+</html>
