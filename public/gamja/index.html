@@ -848,7 +848,7 @@ function restoreMask(code){
       data[i]=1;count++;im.data[i*4+3]=255
     }
   }
-  if(count<total*.041)return false;
+  if(count===0)return false;
   grid=data;remaining=count;
   p.putImageData(im,0,0);
   rind.save();rind.globalCompositeOperation='destination-in';
@@ -1040,6 +1040,7 @@ function layout(){
   paintFrame(performance.now());
 }
 
+const peelGoal=98;
 function statusHint(){
   let done=phase==='peeled';
   $('hint').classList.toggle('done',done);
@@ -1048,14 +1049,14 @@ function statusHint(){
   const hint=$('tip');
   if(waiting){hint.textContent='문지르면 이어서 시작해요!'}else if(done){
     hint.textContent=mode?'잘했어요!  +10코인':(bestHit?'새 기록!  ':'')+roundTime.toFixed(1)+'초  ·  +10코인';
-  }else if(mode&&gameStart)hint.textContent=remaining/total<.18?'조금만 더!':'쓱쓱! 계속 깎아 보세요';
+  }else if(mode&&gameStart)hint.textContent=remaining/total<.18?'조금만 더!':'98%까지 깎아 보세요!';
   else if(mode)hint.textContent=small?'깎기 시작하면 30초!':'감자를 깎으면 30초 도전 시작!';
   else if(phase==='ready')hint.textContent=small?'감자를 쓱쓱 문질러 보세요!':'감자를 누른 채 쓱쓱 문질러 보세요!';
-  else if(remaining/total<.18)hint.textContent='남은 껍질도 쓱싹!';
-  else hint.textContent='다 깎으면 10코인!'
+  else if(remaining/total<.18)hint.textContent='98%까지 조금만 더!';
+  else hint.textContent='98% 깎으면 10코인!'
 }
 function showProgress(){
-  const pct=phase==='peeled'||remaining===0?100:min(99,round((1-remaining/total)*100));
+  const pct=phase==='peeled'||remaining===0?100:floor((total-remaining)*100/total);
   if(pct===prevPct)return;
   const low=prevPct<82;prevPct=pct;
   $('pct').textContent=pct+'%';$('fill').style.width=pct+'%';meter.setAttribute('aria-valuenow',pct);
@@ -1129,7 +1130,7 @@ function cut(a,b,t){
     skinDust%=690;
     for(let i=0;i<n;i++)fling(hit.x,hit.y,t)
   }
-  if(remaining<=total*.046)done(t);
+  if(remaining*100<=total*(100-peelGoal))done(t);
   else {showProgress();if(t-saveTime>340)persist()}
 }
 function endRace(){
@@ -1206,7 +1207,7 @@ btn('free',()=>chooseMode(0));btn('race',()=>chooseMode(1));btn('restart',()=>ch
 btn('pause',pauseDialog);btn('next',advance);
 btn('ok',()=>closeModal(true));btn('cancel',()=>closeModal(false));btn('dismiss',()=>closeModal(false));
 btn('help',()=>dialog({title:'게임 방법',
- text:'<p>마우스나 손가락으로 감자를 문질러<br>껍질을 벗겨 주세요. 한 개에 <b>10코인!</b></p><p>상점에서 배경과 감자칼을 살 수 있어요.<br><b>내 기록</b>에서 저장 칸을 바꾸거나<br>파일로 진행 상황을 옮길 수 있어요.</p><p><b>30초 도전</b>은 첫 손질부터 시작해요.<br>최고 기록 <b>'+save.best+'개</b> · 총 <b>'+money(save.total)+'개</b> 완료</p><p>키보드는 스페이스 바를 누른 채<br>방향키로 움직이고, 엔터로 넘어가세요.</p>'+(!canSave?'<p>지금은 이 탭에서만 기록이 유지돼요.</p>':''),
+ text:'<p>마우스나 손가락으로 감자를 문질러<br>껍질을 98% 벗겨 주세요. 한 개에 <b>10코인!</b></p><p>상점에서 배경과 감자칼을 살 수 있어요.<br><b>내 기록</b>에서 저장 칸을 바꾸거나<br>파일로 진행 상황을 옮길 수 있어요.</p><p><b>30초 도전</b>은 첫 손질부터 시작해요.<br>최고 기록 <b>'+save.best+'개</b> · 총 <b>'+money(save.total)+'개</b> 완료</p><p>키보드는 스페이스 바를 누른 채<br>방향키로 움직이고, 엔터로 넘어가세요.</p>'+(!canSave?'<p>지금은 이 탭에서만 기록이 유지돼요.</p>':''),
  primary:'알겠어요'}));
 function docKey(e){
   if(e.key==='Escape'){
