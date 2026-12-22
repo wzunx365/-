@@ -1703,7 +1703,13 @@ function updatePanel(note){
 async function api(payload){
   let ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),6500);
   try{
-    const resp=await fetch(rankURL,{method:payload?'POST':'GET',headers:payload?{'Content-Type':'application/json'}:{},credentials:'omit',body:payload?JSON.stringify(payload):undefined,signal:ctrl.signal,cache:'no-store'});
+    const send=()=>fetch(rankURL,{method:payload?'POST':'GET',headers:payload?{'Content-Type':'application/json'}:{},credentials:'omit',body:payload?JSON.stringify(payload):undefined,signal:ctrl.signal,cache:'no-store'});
+    let resp;
+    try{resp=await send()}catch(err){
+      if(ctrl.signal.aborted||navigator.onLine===false)throw err;
+      await new Promise(done=>setTimeout(done,400));
+      resp=await send()
+    }
     const data=await resp.json();
     if(!resp.ok||!Array.isArray(data.top))throw Error(data.error||'network');
     return data
@@ -1794,6 +1800,9 @@ function speedFinish(t){
 }
 setInterval(()=>{if(!document.hidden&&modal!==$('nickname')&&(player||!modal))syncRanks()},30000);
 window.addEventListener('online',()=>{if(modal!==$('nickname'))syncRanks()});
+if(location.origin===new URL(rankURL).origin && 'serviceWorker' in navigator){
+  navigator.serviceWorker.register('/gamja/sw.js',{scope:'/gamja/',updateViaCache:'none'}).catch(()=>{});
+}
 applyRecord(slots[slot]);selectIdentity();syncRanks();
 let pending=0;
 function reflow(){cancelAnimationFrame(pending);pending=requestAnimationFrame(()=>{layout();statusHint();wake()})}
