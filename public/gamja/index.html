@@ -244,6 +244,47 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#ceedd9}
  #gamja #fileMsg:empty{display:none}
  #gamja .fileButtons button{font-size:.83rem}
 }
+#gamja #rankBox{display:none;position:absolute;z-index:2;flex-direction:column;background:#fffbed;border:3px solid #63391e;border-radius:26px;box-shadow:inset 0 -5px #f4dfa7,0 5px #995625,0 8px #60391f,0 16px 24px #54230029;padding:16px;overflow:auto;scrollbar-width:thin}
+#gamja.wideRank #rankBox,#gamja.openRank #rankBox{display:flex}
+#gamja .rhead,#gamja #mine>div,#gamja #scores li{display:flex;align-items:center;gap:8px}
+#gamja .rhead strong{font-size:1.22rem;font-weight:950;flex:1;white-space:nowrap}
+#gamja #reloadRanks,#gamja #exitRanks{width:34px;height:34px;border-radius:50%;background:#f7e8c3;font-size:1.45rem}
+#gamja #reloadRanks svg{width:18px;height:18px}
+#gamja.wideRank #exitRanks,#gamja.wideRank #rankOpen{display:none}
+#gamja .rcap,#gamja #boardNote{font-size:.86rem;font-weight:700;color:#875932;text-align:center;word-break:keep-all}
+#gamja .rcap{margin:6px 0 10px}
+#gamja #scores{list-style:none;display:flex;flex-direction:column;flex:1;margin:0 0 10px;padding:0;overflow:auto;min-height:95px;scrollbar-width:thin;border-top:2px dashed #e5c99b}
+#gamja #scores li{flex:0 0 auto;padding:5px 3px;border-bottom:1px solid #ecd5ae;font-size:.94rem;min-height:35px}
+#gamja #scores li.me{background:#e0f2cb}
+#gamja #scores li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gamja #scores li i{font:900 .88rem/24px Arial;text-align:center;width:24px;color:#744624;border-radius:50%}
+#gamja #scores li:nth-child(1) i{background:#ffce37}
+#gamja #scores li:nth-child(2) i{background:#d7dfdf}
+#gamja #scores li:nth-child(3) i{background:#efb27d}
+#gamja #scores b,#gamja #mine b{font-variant-numeric:tabular-nums}
+#gamja #mine{display:grid;gap:6px;padding:12px;border-radius:17px;background:#e0f1d8;color:#235437;font-size:.93rem}
+#gamja #mine>div{justify-content:space-between}
+#gamja #mine>div:first-child{font-size:1.07rem}
+#gamja #mine .playerRow{border-bottom:1px dashed #93bb87;padding-bottom:6px}
+#gamja #myNick{overflow-wrap:anywhere}
+#gamja #place{white-space:nowrap}
+#gamja #rename{background:#fffff1;border:1px solid #79a26b;border-radius:14px;padding:5px 9px;font-size:.84rem}
+#gamja #boardNote{margin-top:8px;min-height:18px}
+#gamja #scores .emptyRank{margin:auto;text-align:center;color:#916339;font-size:.95rem;line-height:1.65;padding:14px 0}
+#gamja.openRank #rankBox{top:50%;left:50%;transform:translate(-50%,-50%);width:min(352px,94%);height:min(660px,92%);z-index:5;box-shadow:0 6px #704629,0 0 0 120vmax #36200f77}
+#gamja #nickname svg{width:64px;height:64px}
+#gamja #nickname h2{font-size:1.47rem}
+#gamja #nickname p{line-height:1.55;word-break:keep-all}
+#gamja #nickInput{user-select:text;-webkit-user-select:text;font:inherit;width:100%;font-size:1.14rem;letter-spacing:-.02em;text-align:center;padding:12px;border:2px solid #a57142;border-radius:15px;background:#fffefa;color:#532d16}
+#gamja #nickHint{font-size:.92rem;color:#895228;margin:10px 0 17px}
+#gamja #nickOK{width:100%}
+#gamja #nickBack{margin-top:20px}
+#gamja #rankOpen svg{width:65%;height:65%}
+#gamja.compact #rankOpen{position:absolute;top:9px;right:0}
+#gamja.openRank .rhead button{width:40px;height:40px}
+@media(max-width:745px) and (min-width:630px){#gamja .tools{gap:5px}#gamja header .tools button{width:34px;height:34px}}
+@media(max-width:365px){#gamja.compact #rankOpen{right:-6px;top:6px;width:34px;height:34px}}
+@media(max-height:520px){#gamja #nickname svg{display:none}#gamja #nickname p{margin:6px 0}#gamja #nickname h2{margin-bottom:6px}}
 </style></head>
 <body>
 <main id="gamja" lang="ko">
@@ -254,7 +295,7 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#ceedd9}
 <g transform="translate(208 33) rotate(-12)" stroke="#55331e" stroke-linejoin="round" stroke-width="4.6"><path d="M-1 12C-3 2-2-3 3-9" fill="none" stroke-linecap="round"/><path d="M0 0Q-6-25 29-24Q26 2 0 0Z" fill="#80c854"/><path d="M-2 4Q-4-18-26-15Q-21 5-2 4" fill="#9ad558"/><path d="M5-6L17-15M-8-2L-16-8" stroke="#468337" stroke-width="2.8" stroke-linecap="round"/></g>
 <path fill="#ffdc4c" stroke="#683c1d" stroke-width="3.6" stroke-linejoin="round" d="M-13 46q3 15 13 17-11 3-13 17-3-14-13-17 11-2 13-17ZM416 68q3 14 12 16-10 3-12 16-2-13-12-16 10-2 12-16Z"/><path d="m405 47 10-9m-7 21 14-3M-3 91l-9 7" stroke="#735035" stroke-width="6" stroke-linecap="round"/></svg></h1>
 <div class="bank"><div id="wallet" class="wallet" aria-label="보유 코인"><svg aria-hidden="true" class="coin" viewBox="0 0 48 48"><circle cx="24" cy="25" r="21" fill="#ed9020" stroke="#783c18" stroke-width="3"/><circle cx="24" cy="22.5" r="20" fill="#ffd13d" stroke="#783c18" stroke-width="2.5"/><circle cx="24" cy="22.5" r="15" fill="#ffb119" stroke="#fff08c" stroke-width="2"/><path d="m24 10 3.5 8 8.3.9-6.1 5.8 1.7 8.2-7.4-4.2-7.4 4.2 1.7-8.2-6.1-5.8 8.3-.9Z" fill="#fff28c" stroke="#cf7b10" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 14q4-7 13-8" fill="none" stroke="#fffacb" stroke-linecap="round" stroke-width="3"/></svg><b id="balance">0</b></div><button id="shop" class="secondary"><svg viewBox="0 0 44 44" aria-hidden="true" class="ic" stroke-linejoin="round" stroke-linecap="round" stroke="#643618" stroke-width="2.6"><path fill="#fff8d5" d="M6 16h32v22H6z"/><path fill="#66c4aa" d="M11 24h8v14h-8zm14 0h8v7h-8z"/><path fill="#f87558" d="M3 15 8 5h28l5 10v2q-4.5 8-9.5 0-5 8-9.5 0-5 8-9.5 0Q7 25 3 17Z"/><path fill="#fffbed" d="m12.5 15 2-10H22v12q-5 8-9.5 0ZM31.5 15 29.5 5H36l5 10v2q-4.5 8-9.5 0Z"/><path d="M3 38h38"/></svg>상점</button></div>
-<div class="tools">
+<div class="tools"><button class="round" id="rankOpen" aria-label="스피드 랭킹과 내 기록" title="랭킹과 내 기록"><svg aria-hidden="true" viewBox="0 0 32 32" width="28" height="28" fill="#ffca35" stroke="#703d17" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6H2Q2 16 11 16M24 6H30Q30 16 21 16M16 20V26M9 29H23L20 25H12Z"/><path d="M7 3H25C25 26 7 26 7 3Z"/><path d="M16 7l1.3 3 3.2.2-2.4 2.1.7 3-2.8-1.5-2.8 1.5.7-3-2.4-2.1 3.2-.2Z" fill="#fff7b9" stroke="none"/></svg></button>
 <button id="sound" class="round" aria-label="효과음 끄기" aria-pressed="true" title="효과음 끄기"><svg class="ic on" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M2 9q0-1 1-1h3.5l5-4.2q2-1.4 2 1v14.4q0 2.4-2 1L6.5 16H3q-1 0-1-1z"/><path d="M16.5 8.8q3 3.2 0 6.4M19.7 5.7q5.4 6.3 0 12.6"/></svg><svg class="ic off" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M2 9q0-1 1-1h3.5l5-4.2q2-1.4 2 1v14.4q0 2.4-2 1L6.5 16H3q-1 0-1-1z"/><path d="M17 9l5 6m0-6-5 6"/></svg></button>
 <button id="restart" class="round" aria-label="처음부터 다시 하기" title="처음부터 다시 하기"><svg class="ic " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8.4 8.4 0 1 1 .6 6m-.8-12v6h6" stroke-width="2.8"/></svg></button>
 <button id="help" class="round" aria-label="게임 방법" title="게임 방법"><svg class="ic " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6.7 8a5.3 5.3 0 1 1 8.1 4.3Q12 14 12 16" stroke-width="3.2"/><circle fill="currentColor" stroke="none" cx="12" cy="20.4" r="1.8"/></svg></button>
@@ -327,6 +368,22 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#ceedd9}
 <button id="saveBack" class="primary">저장하고 계속하기</button>
 </section>
 </div>
+<aside id="rankBox" aria-label="감자 한 개 속도 순위">
+<div class="rhead"><svg aria-hidden="true" viewBox="0 0 32 32" width="28" height="28" fill="#ffca35" stroke="#703d17" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6H2Q2 16 11 16M24 6H30Q30 16 21 16M16 20V26M9 29H23L20 25H12Z"/><path d="M7 3H25C25 26 7 26 7 3Z"/><path d="M16 7l1.3 3 3.2.2-2.4 2.1.7 3-2.8-1.5-2.8 1.5.7-3-2.4-2.1 3.2-.2Z" fill="#fff7b9" stroke="none"/></svg><strong>스피드 랭킹</strong><button id="reloadRanks" title="새로고침" aria-label="순위 새로고침"><svg class="ic " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8.4 8.4 0 1 1 .6 6m-.8-12v6h6" stroke-width="2.8"/></svg></button><button id="exitRanks" aria-label="순위표 닫기">×</button></div>
+<div class="rcap">감자 한 개 · 개인 최고 기록 TOP 10</div>
+<ol id="scores"></ol>
+<section id="mine"><div><strong>내 기록</strong><button id="rename">닉네임 선택</button></div><div class="playerRow"><b id="myNick"></b><strong id="place"></strong></div>
+<div>개인 최고<b id="personal">—</b></div><div>최근 기록<b id="latest">—</b></div>
+</section>
+<div id="boardNote" role="status"></div></aside>
+<div class="shade" id="nickname" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="nickTitle" tabindex="-1">
+<svg aria-hidden="true" viewBox="0 0 32 32" width="28" height="28" fill="#ffca35" stroke="#703d17" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6H2Q2 16 11 16M24 6H30Q30 16 21 16M16 20V26M9 29H23L20 25H12Z"/><path d="M7 3H25C25 26 7 26 7 3Z"/><path d="M16 7l1.3 3 3.2.2-2.4 2.1.7 3-2.8-1.5-2.8 1.5.7-3-2.4-2.1 3.2-.2Z" fill="#fff7b9" stroke="none"/></svg><h2 id="nickTitle">닉네임을 정해 주세요</h2>
+<p>감자 한 개를 98% 깎으면<br>닉네임과 최고 기록이 모두에게 보여요.</p>
+<form id="nickForm"><input id="nickInput" maxlength="12" aria-label="닉네임" autocomplete="off" placeholder="예) 감자대장" required>
+<p id="nickHint" role="status">한글, 영문, 숫자, 밑줄로 1~12자</p>
+<button type="submit" class="primary" id="nickOK">게임 시작</button></form>
+<button id="nickBack" hidden>취소</button>
+</section></div>
 </main>
 <script>
 (() => {
@@ -1017,6 +1074,12 @@ function layout(){
   let bh=max(145,H-boardTop-bottomSpace),bw=small?min(W-22,585):min(W-80,1120,max(bh*1.56, min(W-60,H*.995)));
   if(!small&&bw<610)bw=min(W-36,max(bw,590));
   if(small&&short){boardTop=topGap+headerH+6;bh=H-boardTop-bottomSpace}
+  const wide=W>=1030&&H>=575, side=clamp(round(W*.218),268,325),gap=24;
+  root.classList.toggle('wideRank',wide);
+  if(wide)bw=min(bw,W-side-gap-68);
+  const panel=$('rankBox');
+  panel.style.cssText=wide?'width:'+side+'px;top:'+boardTop+'px;height:'+bh+'px;left:'+round((W+bw-side+gap)/2)+'px':'';
+  if(wide&&rankModal)closeRank();
   BW=round(bw);BH=round(bh);CX=BW/2;CY=BH*.5;
   let radius=clamp(min(BW,BH)*.098,22,67);
   let inset=clamp(BH*.065,short?11:18,44);
@@ -1026,6 +1089,7 @@ function layout(){
   let label=clamp(min(W/(small?24:52),H*.0238),short?13.5:14,19.5);
   let number=clamp(min(W/(small?20:36),H*.038),short?15:16,30);
   scene.style.cssText='top:'+boardTop+'px;width:'+BW+'px;height:'+BH+'px;--radius:'+radius+'px';
+  if(wide)scene.style.left=round((W-side-gap)/2)+'px';
   header.style.width=headerW+'px';header.style.height=headerH+'px';header.style.top=topGap+'px';
   const logo=header.querySelector('h1');
   logo.style.width=(small?min(W*.72,(headerH-button-4)*3.16):min(headerH*3.26,headerW*.38,max(125,headerW-420)))+'px';
@@ -1077,6 +1141,7 @@ function release(){
   if(id!==null&&display.hasPointerCapture(id))display.releasePointerCapture(id)
 }
 function fresh(inRace=false){
+  speedStart=null;cuts=[];eligible=true;
   waiting=false;maskCache="";maskChanged=false;
   release();hover=false;kbd=false;looking={x:0,y:0};peelEnd=0;nextAt=0;
   display.style.cursor='default';skinDust=0;
@@ -1100,7 +1165,7 @@ function advance(){
 }
 function done(t){
   if(phase!=='playing')return;
-  phase='peeled';remaining=0;score++;release();hover=false;display.style.cursor=mode?'default':'pointer';
+  speedFinish(t);phase='peeled';remaining=0;score++;release();hover=false;display.style.cursor=mode?'default':'pointer';
   roundTime=round(max(t-gameStart,100)/100)/10;
   if(!mode){
     elapsed=round(roundTime*1000);bestHit=!!save.fast&&roundTime*10<save.fast;
@@ -1119,6 +1184,7 @@ function cut(a,b,t){
   if(paused||modal||phase==='peeled'||phase==='over')return;
   if(mode&&gameStart&&t-gameStart>=30000){endRace();return}
   const hit=scrape(a,b);if(!hit)return;
+  if(waiting)eligible=false;onSpeedCut(a,b,t);
   dirty=true;maskChanged=true;
   if(phase==='ready'||waiting){
     gameStart=waiting?(t-elapsed||.001):t;waiting=false;phase='playing';statusHint()
@@ -1161,6 +1227,7 @@ function freeze(){
 function resume(){
   if(!paused)return;
   let dt=performance.now()-pauseTime;
+  if(speedStart!==null)speedStart+=dt;
   if(gameStart)gameStart+=dt;
   if(nextAt)nextAt+=dt;
   if(peelEnd)peelEnd+=dt;
@@ -1170,20 +1237,23 @@ function resume(){
 }
 function showModal(el){
   freeze();modal=el;el.hidden=false;
-  header.inert=modes.inert=scene.inert=true;
+  $('rankBox').inert=el!==$('rankBox');header.inert=modes.inert=scene.inert=true;
   el.querySelector('section').scrollTop=0;
   el.querySelector('section').focus({preventScroll:true})
 }
 let yesAction=null,noAction=null;
 function closeModal(which){
   if(!modal)return;
+  if(modal===$('nickname')&&(!player||$('nickOK').disabled))return;
+  if(modal===$('rankBox')&&rankModal){closeRank();return}
   if(modal===$('saves'))clearImport();
   let cb=modal===$('shade')?(which?yesAction:noAction):null;
   modal.hidden=true;modal=null;yesAction=noAction=null;
-  header.inert=modes.inert=scene.inert=false;
+  $('rankBox').inert=false;header.inert=modes.inert=scene.inert=false;
   resume();
   if(previousFocus&&previousFocus.focus)previousFocus.focus({preventScroll:true});
   if(cb)cb();
+  if(!modal)selectIdentity();
 }
 function dialog({kind,title,text,primary,secondary,onOK,onCancel}){
   $('title').textContent=title;$('description').innerHTML=text;
@@ -1207,7 +1277,7 @@ btn('free',()=>chooseMode(0));btn('race',()=>chooseMode(1));btn('restart',()=>ch
 btn('pause',pauseDialog);btn('next',advance);
 btn('ok',()=>closeModal(true));btn('cancel',()=>closeModal(false));btn('dismiss',()=>closeModal(false));
 btn('help',()=>dialog({title:'게임 방법',
- text:'<p>마우스나 손가락으로 감자를 문질러<br>껍질을 98% 벗겨 주세요. 한 개에 <b>10코인!</b></p><p>상점에서 배경과 감자칼을 살 수 있어요.<br><b>내 기록</b>에서 저장 칸을 바꾸거나<br>파일로 진행 상황을 옮길 수 있어요.</p><p><b>30초 도전</b>은 첫 손질부터 시작해요.<br>최고 기록 <b>'+save.best+'개</b> · 총 <b>'+money(save.total)+'개</b> 완료</p><p>키보드는 스페이스 바를 누른 채<br>방향키로 움직이고, 엔터로 넘어가세요.</p>'+(!canSave?'<p>지금은 이 탭에서만 기록이 유지돼요.</p>':''),
+ text:'<p>랭킹은 새 감자부터 한 개씩 측정해요.<br>저장 후 이어 깎은 감자는 제외돼요.</p><p>마우스나 손가락으로 감자를 문질러<br>껍질을 98% 벗겨 주세요. 한 개에 <b>10코인!</b></p><p>상점에서 배경과 감자칼을 살 수 있어요.<br><b>내 기록</b>에서 저장 칸을 바꾸거나<br>파일로 진행 상황을 옮길 수 있어요.</p><p><b>30초 도전</b>은 첫 손질부터 시작해요.<br>최고 기록 <b>'+save.best+'개</b> · 총 <b>'+money(save.total)+'개</b> 완료</p><p>키보드는 스페이스 바를 누른 채<br>방향키로 움직이고, 엔터로 넘어가세요.</p>'+(!canSave?'<p>지금은 이 탭에서만 기록이 유지돼요.</p>':''),
  primary:'알겠어요'}));
 function docKey(e){
   if(e.key==='Escape'){
@@ -1217,7 +1287,7 @@ function docKey(e){
   }
   if(modal){
     if(e.key==='Tab'){
-      const focusable=[...modal.querySelectorAll('button')].filter(b=>!b.hidden&&!b.disabled);
+      const focusable=[...modal.querySelectorAll('button,input:not([type=file])')].filter(b=>!b.hidden&&!b.disabled);
       const i=focusable.indexOf(document.activeElement);e.preventDefault();
       focusable[i<0?0:(i+(e.shiftKey?-1:1)+focusable.length)%focusable.length].focus()
     }
@@ -1601,7 +1671,130 @@ function run(t){
   rewardFrame(t);
   if(coins.length||(!paused&&!modal&&(!reduce||active||phase==='playing'||phase==='peeled'&&mode)))wake()
 }
-applyRecord(slots[slot]);
+const rankURL='https://zizonwoojin.sonujin022.workers.dev/gamja/api/board';
+let player=null,topRows=[],mine=null,cuts=[],speedStart=null,eligible=true,online=false,seq=0,rankModal=false,identitySlot=-1;
+const rankKey='gamja.board.v1.';
+function cached(k,fallback=null){try{return JSON.parse(localStorage.getItem(rankKey+k))??fallback}catch{return fallback}}
+function cache(k,v){try{localStorage.setItem(rankKey+k,JSON.stringify(v))}catch{}}
+function newKey(){return Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('')}
+function timeText(n){return n?(n/1000).toFixed(2)+'초':'—'}
+function updatePanel(note){
+  const list=$('scores');list.replaceChildren();
+  let pos=0,prior=0;
+  topRows.forEach((x,i)=>{
+    if(x.ms!==prior)pos=i+1;prior=x.ms;
+    const row=document.createElement('li');
+    if(x.name===player?.name)row.className='me';
+    for(const [tag,v] of [['i',pos],['span',x.name],['b',timeText(x.ms)]]){
+      let el=document.createElement(tag);el.textContent=v;el.title=v;row.append(el)
+    }
+    list.append(row)
+  });
+  if(!topRows.length){
+    const li=document.createElement('div');li.className='emptyRank';
+    li.textContent=online?'첫 번째 기록에 도전해 보세요!':'순위표 연결 대기 중';list.append(li)
+  }
+  $('myNick').textContent=player?.name||'닉네임 선택';
+  $('place').textContent=mine?.rank?mine.rank+'위':'순위 없음';
+  const best=Math.min(mine?.ms||Infinity,player?.best||Infinity);$('personal').textContent=timeText(Number.isFinite(best)?best:0);
+  $('latest').textContent=timeText(player?.last);
+  $('boardNote').textContent=note||(online?'한 개당 소요 시간 · 30초마다 갱신':'연결 대기 · 내 기록은 기기에 저장');
+}
+async function api(payload){
+  let ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),6500);
+  try{
+    const resp=await fetch(rankURL,{method:payload?'POST':'GET',headers:payload?{'Content-Type':'application/json'}:{},credentials:'omit',body:payload?JSON.stringify(payload):undefined,signal:ctrl.signal,cache:'no-store'});
+    const data=await resp.json();
+    if(!resp.ok||!Array.isArray(data.top))throw Error(data.error||'network');
+    return data
+  }finally{clearTimeout(timer)}
+}
+function remember(p){cache('user.'+p.name,p)}
+async function syncRanks(){
+  const p=player,rev=++seq;
+  try{
+    let d=await api(p?{action:p.registered?'list':'join',name:p.name,token:p.token}:null);
+    if(rev!==seq||p!==player)return;
+    if(p){
+      p.registered=!!d.me;remember(p);
+      const pending=p.pending;
+      if(pending&&p.registered){
+        if(!d.me.ms||pending.ms<d.me.ms)d=await api({action:'finish',name:p.name,token:p.token,...pending});
+        if(rev!==seq||p!==player)return;
+        if(p.pending===pending){delete p.pending;remember(p)}
+      }
+    }
+    online=true;topRows=d.top;mine=d.me;updatePanel()
+  }catch(e){
+    if(rev!==seq||player!==p)return;
+    online=false;
+    if(e.message==='invalid'&&p){delete p.pending;remember(p)}
+    updatePanel(e.message==='taken'?'이미 사용 중인 닉네임 · 다시 선택해 주세요':e.message==='invalid'?'이번 기록은 기기에만 저장됐어요':'서버 연결 대기 · 내 기록은 기기에 저장')
+  }
+}
+function nicknamePrompt(){
+  if(modal)return;
+  $('nickInput').value=player?.name||cached('slot'+slot,'');$('nickBack').hidden=!player;
+  $('nickOK').textContent=player?'이 닉네임으로 플레이':'게임 시작';
+  $('nickHint').textContent='한글, 영문, 숫자, 밑줄로 1~12자';
+  showModal($('nickname'));
+  if(!small)$('nickInput').focus({preventScroll:true})
+}
+function selectIdentity(){
+  if(identitySlot===slot)return;
+  identitySlot=slot;player=null;mine=null;seq++;
+  updatePanel();if(!modal)nicknamePrompt()
+}
+$('nickForm').addEventListener('submit',async e=>{
+  e.preventDefault();if($('nickOK').disabled)return;
+  const name=$('nickInput').value.trim().normalize('NFC');
+  if(!/^[가-힣A-Za-z0-9_]{1,12}$/.test(name)){$('nickHint').textContent='한글, 영문, 숫자, 밑줄만 1~12자로 써 주세요.';return}
+  let p=player?.name===name?player:cached('user.'+name);
+  if(!p||p.name!==name||typeof p.token!=='string')p={token:newKey(),name};
+  $('nickOK').disabled=true;$('nickInput').disabled=true;$('nickHint').textContent='닉네임 확인 중…';
+  let data=null;const revision=++seq;
+  try{
+    data=await api({action:'join',name,token:p.token});p.registered=true;
+  }catch(err){
+    if(err.message==='taken'){$('nickHint').textContent='이미 사용 중이에요. 다른 닉네임을 골라 주세요.';return}
+    if(err.message==='name'){$('nickHint').textContent='다른 닉네임을 골라 주세요.';return}
+    p.registered=false
+  }finally{$('nickInput').disabled=false;$('nickOK').disabled=false}
+  if(revision!==seq||modal!==$('nickname'))return;
+  if(player!==p&&speedStart!==null)eligible=false;
+  player=p;mine=data?.me||null;online=!!data;if(data)topRows=data.top;
+  remember(p);cache('slot'+slot,name);updatePanel();closeModal(false);
+  if(p.pending&&online)syncRanks()
+});
+$('nickBack').onclick=()=>closeModal(false);
+function closeRank(){
+  if(!rankModal)return;rankModal=false;root.classList.remove('openRank');
+  $('rankBox').removeAttribute('aria-modal');closeModal(false);$('rankBox').hidden=false
+}
+$('exitRanks').onclick=closeRank;
+$('rankOpen').onclick=()=>{
+  if(modal)return;
+  rankModal=true;root.classList.add('openRank');showModal($('rankBox'));
+  $('rankBox').setAttribute('aria-modal','true');$('exitRanks').focus({preventScroll:true});syncRanks()
+};
+$('reloadRanks').onclick=()=>{if(!$('nickOK').disabled){updatePanel('기록을 불러오는 중…');syncRanks()}};
+$('rename').onclick=()=>{closeRank();nicknamePrompt()};
+function onSpeedCut(a,b,t){
+  if(speedStart===null)speedStart=t;
+  if(cuts.length<1024)cuts.push([a.x,a.y,b.x,b.y].map(n=>clamp(round(n),-2048,2048)))
+}
+function speedFinish(t){
+  let p=player;if(!p||!eligible||speedStart===null){updatePanel('이어 한 감자는 순위에서 제외돼요');return}
+  let ms=max(100,round((t-speedStart)/10)*10);
+  p.last=ms;
+  if(!p.best||ms<p.best)p.best=ms;
+  if((!mine?.ms||ms<mine.ms)&&(!p.pending||ms<p.pending.ms))p.pending={ms,cuts};
+  remember(p);updatePanel(p.pending?'기록 저장 중…':'개인 기록 저장 완료');
+  if(p.pending)syncRanks();
+}
+setInterval(()=>{if(!document.hidden&&modal!==$('nickname')&&(player||!modal))syncRanks()},30000);
+window.addEventListener('online',()=>{if(modal!==$('nickname'))syncRanks()});
+applyRecord(slots[slot]);selectIdentity();syncRanks();
 let pending=0;
 function reflow(){cancelAnimationFrame(pending);pending=requestAnimationFrame(()=>{layout();statusHint();wake()})}
 window.addEventListener('resize',reflow);
