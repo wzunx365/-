@@ -3,6 +3,27 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "assets": {
-    "directory": "./public"
-  }
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/gamja/api/board"
+    ]
+  },
+  "main": "gamja-worker.js",
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "PEEL_BOARD",
+        "class_name": "PeelBoard"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "gamja-1",
+      "new_sqlite_classes": [
+        "PeelBoard"
+      ]
+    }
+  ]
 }
