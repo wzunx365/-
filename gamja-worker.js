@@ -41,6 +41,9 @@ export class PeelBoard {
     this.sql=ctx.storage.sql;
     this.sql.exec('CREATE TABLE IF NOT EXISTS runners (owner TEXT PRIMARY KEY, name TEXT NOT NULL COLLATE NOCASE UNIQUE, ms INTEGER, stamp INTEGER NOT NULL)');
     this.sql.exec('CREATE INDEX IF NOT EXISTS fastest ON runners(ms,stamp)');
+    this.sql.exec("CREATE TABLE IF NOT EXISTS score_resets (season INTEGER PRIMARY KEY)");
+    this.sql.exec("UPDATE runners SET ms=NULL WHERE ms IS NOT NULL AND NOT EXISTS (SELECT 1 FROM score_resets WHERE season=2)");
+    this.sql.exec("INSERT OR IGNORE INTO score_resets(season) VALUES(2)");
   }
   rows(owner){
     const top=this.sql.exec('SELECT name,ms FROM runners WHERE ms IS NOT NULL ORDER BY ms,stamp,name LIMIT 10').toArray();
@@ -62,6 +65,7 @@ export class PeelBoard {
       if(this.sql.exec('SELECT 1 FROM runners WHERE name=? AND owner<>?',name,owner).toArray().length)return error('taken',409);
       this.sql.exec('INSERT INTO runners(owner,name,stamp) VALUES(?,?,?) ON CONFLICT(owner) DO UPDATE SET name=excluded.name',owner,name,now);
     }else if(data.action==='finish'){
+      if(data.season!==2)return error('refresh',409);
       if(!Number.isInteger(data.ms)||data.ms<100||data.ms>3600000||!validCuts(data.cuts))return error('invalid');
       const prev=this.sql.exec('SELECT name,ms FROM runners WHERE owner=?',owner).toArray()[0];
       if(!prev||prev.name!==data.name)return error('player',409);
