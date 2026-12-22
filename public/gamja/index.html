@@ -873,7 +873,7 @@ function cleanSave(v){
   const int=n=>Number.isSafeInteger(n)&&n>=0?min(99999999,n):0;
   const owned=products.map((cat,i)=>cat.map((_,j)=>j===0||v?.owned?.[i]?.[j]===true));
   const active=owned.map((row,i)=>row[int(v?.active?.[i])]?int(v?.active?.[i]):0);
-  return {coins:int(v?.coins),owned,active,sound:v?.sound!==false,best:int(v?.best),total:int(v?.total),fast:int(v?.fast)}
+  return {coins:int(v?.coins),owned,active,sound:v?.sound!==false,season:2,best:v?.season===2?int(v.best):0,total:int(v?.total),fast:v?.season===2?int(v.fast):0}
 }
 
 const emptyRound=()=>({mode:0,phase:'ready',score:0,elapsed:0,mask:'',pct:0,time:0});
@@ -932,6 +932,11 @@ function loadSlot(i){
   try{
     let raw=localStorage.getItem(slotKey(i));known[i]=raw;
     slots[i]=raw?decodeSave(raw):null;
+    if(raw&&JSON.parse(raw).player.season!==2){
+      const old=JSON.parse(raw);Object.assign(old.player,{season:2,best:0,fast:0});
+      const migrated=JSON.stringify(old);
+      if(localStorage.getItem(slotKey(i))===raw){localStorage.setItem(slotKey(i),migrated);known[i]=migrated}
+    }
     return true
   }catch{return false}
 }
@@ -1674,6 +1679,16 @@ function run(t){
 const rankURL='https://zizonwoojin.sonujin022.workers.dev/gamja/api/board';
 let player=null,topRows=[],mine=null,cuts=[],speedStart=null,eligible=true,online=false,seq=0,rankModal=false,identitySlot=-1;
 const rankKey='gamja.board.v1.';
+try {
+  for(const k of Object.keys(localStorage)){
+    if(!k.startsWith(rankKey+'user.'))continue;
+    const p=JSON.parse(localStorage.getItem(k));
+    if(p&&p.season!==2){
+      delete p.last;delete p.best;delete p.pending;p.season=2;
+      localStorage.setItem(k,JSON.stringify(p))
+    }
+  }
+}catch{}
 function cached(k,fallback=null){try{return JSON.parse(localStorage.getItem(rankKey+k))??fallback}catch{return fallback}}
 function cache(k,v){try{localStorage.setItem(rankKey+k,JSON.stringify(v))}catch{}}
 function newKey(){return Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('')}
@@ -1715,7 +1730,7 @@ async function api(payload){
     return data
   }finally{clearTimeout(timer)}
 }
-function remember(p){cache('user.'+p.name,p)}
+function remember(p){p.season=2;cache('user.'+p.name,p)}
 async function syncRanks(){
   const p=player,rev=++seq;
   try{
@@ -1725,7 +1740,7 @@ async function syncRanks(){
       p.registered=!!d.me;remember(p);
       const pending=p.pending;
       if(pending&&p.registered){
-        if(!d.me.ms||pending.ms<d.me.ms)d=await api({action:'finish',name:p.name,token:p.token,...pending});
+        if(!d.me.ms||pending.ms<d.me.ms)d=await api({action:'finish',season:2,name:p.name,token:p.token,...pending});
         if(rev!==seq||p!==player)return;
         if(p.pending===pending){delete p.pending;remember(p)}
       }
